@@ -49,6 +49,9 @@ models = {
     "distil-large-v3": {
         "base": "mustafaaljadery/distil-whisper-mlx",
     },
+    "whisper-large-v3-turbo": {
+        "base": "mlx-community/whisper-large-v3-turbo",
+    },
 }
 
 class LightningWhisperMLX():
