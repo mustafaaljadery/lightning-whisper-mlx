@@ -7,6 +7,11 @@ setup(
     package_data={
         'lightning_whisper_mlx': ['assets/*']
     },
+    entry_points={
+        'console_scripts': [
+            'lightning-whisper-mlx=lightning_whisper_mlx.__main__:main',
+        ],
+    },
     install_requires=[
         'huggingface_hub',
         "mlx",

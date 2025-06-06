@@ -23,6 +23,8 @@ pip install lightning-whisper-mlx
 
 ## Usage
 
+### Python API
+
 Models
 
 ```
@@ -35,7 +37,7 @@ Quantization
 [None, "4bit", "8bit"]
 ```
 
-#### Example
+#### Basic Example
 
 ```python
 from lightning_whisper_mlx import LightningWhisperMLX
@@ -45,6 +47,60 @@ whisper = LightningWhisperMLX(model="distil-medium.en", batch_size=12, quant=Non
 text = whisper.transcribe(audio_path="/audio.mp3")['text']
 
 print(text)
+```
+
+#### Using Initial Prompt for Custom Vocabulary
+
+```python
+from lightning_whisper_mlx import LightningWhisperMLX
+
+whisper = LightningWhisperMLX(model="base", batch_size=12, quant=None)
+
+# Provide context with custom vocabulary or proper nouns
+result = whisper.transcribe(
+    audio_path="/audio.mp3",
+    initial_prompt="Custom vocabulary: MLX, PyTorch, Whisper, transcription"
+)
+
+print(result['text'])
+```
+
+### Command Line Interface
+
+You can also use Lightning Whisper MLX from the command line:
+
+```bash
+# Basic usage
+python -m lightning_whisper_mlx audio.mp3
+
+# With custom vocabulary
+python -m lightning_whisper_mlx audio.mp3 --initial_prompt "Custom vocab: AI, MLX, transcription"
+
+# Specify model and language
+python -m lightning_whisper_mlx audio.mp3 --model base --language en
+
+# Save output to file
+python -m lightning_whisper_mlx audio.mp3 --output transcript.txt
+
+# JSON output with timestamps
+python -m lightning_whisper_mlx audio.mp3 --output_format json --word_timestamps
+```
+
+#### CLI Options
+
+- `--initial_prompt`: Provide context for better transcription accuracy
+- `--model`: Choose the Whisper model (tiny, small, base, medium, large, etc.)
+- `--language`: Specify audio language (auto-detect if not provided)
+- `--batch_size`: Batch size for processing (default: 12)
+- `--quant`: Quantization level (4bit, 8bit, or None)
+- `--word_timestamps`: Extract word-level timestamps
+- `--output`: Save output to file
+- `--output_format`: Output format (text or json)
+- `--verbose`: Enable verbose output
+
+For full CLI options, run:
+```bash
+python -m lightning_whisper_mlx --help
 ```
 
 ## Notes
